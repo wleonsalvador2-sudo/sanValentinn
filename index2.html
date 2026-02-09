@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Ultra Romántico ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+#container{
+text-align:center;
+padding:20px;
+}
+
+h1{
+color:white;
+font-size:clamp(1.6rem,6vw,2.6rem);
+min-height:60px;
+}
+
+button{
+padding:15px 25px;
+margin:15px;
+border:none;
+border-radius:12px;
+font-size:clamp(16px,4vw,22px);
+cursor:pointer;
+transition:0.3s;
+}
+
+#si{
+background:#28c76f;
+color:white;
+}
+
+#no{
+background:#ff3b3b;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{ transform:translateY(100vh); opacity:1;}
+100%{ transform:translateY(-10vh); opacity:0;}
+}
+
+@keyframes brillo{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 25px #fff, 0 0 40px #ffdde1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="container">
+<h1 id="texto"></h1>
+
+<button id="si">SI ❤️</button>
+<button id="no">NO 😈</button>
+</div>
+
+<script>
+
+const textoElemento=document.getElementById("texto");
+const botonNo=document.getElementById("no");
+const botonSi=document.getElementById("si");
+
+const frase="¿CRISTHEL, TE GUSTARIA SER MI 14 DE FEBRERO? ❤️";
+
+/* EFECTO MAQUINA DE ESCRIBIR */
+
+let i=0;
+function escribir(){
+
+if(i<frase.length){
+textoElemento.innerHTML+=frase.charAt(i);
+i++;
+setTimeout(escribir,60);
+}
+
+}
+escribir();
+
+/* BOTON NO ESCAPA 😈 */
+
+let escalaNo=1;
+
+function moverBoton(){
+
+const ancho=window.innerWidth-120;
+const alto=window.innerHeight-60;
+
+botonNo.style.left=Math.random()*ancho+"px";
+botonNo.style.top=Math.random()*alto+"px";
+
+escalaNo-=0.1;
+
+if(escalaNo>0.3){
+botonNo.style.transform="scale("+escalaNo+")";
+}
+
+botonSi.style.transform="scale("+(1+(1-escalaNo))+")";
+
+}
+
+botonNo.addEventListener("mouseover", moverBoton);
+botonNo.addEventListener("touchstart", moverBoton);
+
+/* FINAL ULTRA ROMANTICO ❤️ */
+
+botonSi.addEventListener("click", ()=>{
+
+if(navigator.vibrate){
+navigator.vibrate([200,100,200]);
+}
+
+document.body.innerHTML=`
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+overflow:hidden;
+">
+
+<h1 style="
+color:white;
+font-size:clamp(1.8rem,7vw,3rem);
+text-align:center;
+animation:brillo 2s infinite alternate;
+padding:20px;">
+❤️ SABIA QUE ACEPTARIAS CRISTHEL ❤️
+</h1>
+
+</div>
+`;
+
+lluviaCorazones();
+
+});
+
+/* LLUVIA INFINITA 💘 */
+
+function lluviaCorazones(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},200);
+
+}
+
+</script>
+
+</body>
+</html>
